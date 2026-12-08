@@ -1,0 +1,256 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --text: #14171c;
+  --muted: #5b6370;
+  --line: #dde0e6;
+  --accent: #1f6feb;
+  --accent-soft: #e7f0ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1216;
+    --surface: #191d24;
+    --text: #eef0f3;
+    --muted: #9aa3b0;
+    --line: #2a303a;
+    --accent: #5aa2ff;
+    --accent-soft: #16263d;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+a { color: var(--accent); }
+
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.narrow { max-width: 720px; }
+
+/* Header */
+
+header.site {
+  border-bottom: 1px solid var(--line);
+}
+
+header.site .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 18px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+nav a {
+  margin-left: 20px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+nav a:first-child { margin-left: 0; }
+
+nav a:hover, nav a[aria-current="page"] { color: var(--text); }
+
+/* Hero */
+
+.hero {
+  padding: 64px 0 36px;
+  text-align: center;
+}
+
+.hero img.icon {
+  width: 112px;
+  height: 112px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  font-size: clamp(34px, 6vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 24px 0 14px;
+}
+
+.lead {
+  font-size: 20px;
+  color: var(--muted);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Screenshots */
+
+.shots {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 16px 22px 28px;
+  scroll-snap-type: x mandatory;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.shots figure {
+  flex: 0 0 auto;
+  width: 230px;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+}
+
+.shots figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Sections */
+
+section { padding: 34px 0; }
+
+h2 {
+  font-size: 27px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+
+h3 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.plain li { margin-bottom: 8px; }
+
+.note {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.note p:first-child { margin-top: 0; }
+.note p:last-child { margin-bottom: 0; }
+
+/* Documents (privacy, support) */
+
+.doc { padding: 44px 0 20px; }
+
+.doc h1 {
+  font-size: clamp(30px, 5vw, 40px);
+  margin-top: 0;
+}
+
+.doc h2 {
+  font-size: 22px;
+  margin-top: 36px;
+}
+
+.doc .meta { color: var(--muted); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  margin: 12px 0;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+th { font-weight: 600; }
+
+.scroll { overflow-x: auto; }
+
+/* Footer */
+
+footer.site {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer.site .wrap {
+  padding-top: 22px;
+  padding-bottom: 34px;
+}
+
+footer.site a { color: var(--muted); }
