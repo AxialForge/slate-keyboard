@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Slate works</title>
+<meta name="description" content="A look inside the Slate keyboard: how it plugs into iOS, how swipe typing turns a finger path into a word, and how it learns on your phone.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="">Slate</a>
+    <nav>
+      <a href="./">Home</a>
+      <a href="how-it-works.html" aria-current="page">How it works</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap narrow doc">
+    <h1>How Slate works</h1>
+    <p class="meta">A look under the keys, for the curious. You don't need any of this to use Slate.</p>
+
+    <p>Slate is small: about 3,400 lines of Swift, one word list, and no outside libraries. This page walks through the main parts.</p>
+
+    <ul class="toc">
+      <li><a href="#parts">Two programs in one download</a></li>
+      <li><a href="#ios">How it plugs into iOS</a></li>
+      <li><a href="#touch">Reading your fingers</a></li>
+      <li><a href="#swipe">The swipe engine</a></li>
+      <li><a href="#learning">The learning engine</a></li>
+      <li><a href="#suggest">Suggestions and autocorrect</a></li>
+      <li><a href="#storage">Where everything is kept</a></li>
+    </ul>
+
+    <h2 id="parts">Two programs in one download</h2>
+    <p>What you install is two separate programs. iOS keeps them apart, and each has its own locked storage area, called a sandbox.</p>
+    <div class="pair">
+      <div class="card"><h3>The Slate app</h3><p>The icon on your home screen. It holds the settings screen and a field to try the keyboard in. It never sees what you type in other apps.</p></div>
+      <div class="card"><h3>The keyboard extension</h3><p>The keyboard itself. iOS starts it whenever a text field needs a keyboard, inside whichever app you are using, and shuts it down when it likes.</p></div>
+    </div>
+    <p>The two share one small folder, called an app group. The app writes your settings there as a file, and the keyboard reads that file each time it changes. Information flows one way: the keyboard reads settings and writes nothing back.</p>
+    <p>Erasing what Slate has learned works the same way. The app cannot reach the keyboard's storage, so it leaves a dated "please erase" note in the shared folder. The keyboard sees the note the next time it opens and wipes its own data.</p>
+
+    <h2 id="ios">How it plugs into iOS</h2>
+    <p>A keyboard on iOS cannot see the screen or the app you are typing in. iOS hands it a narrow connection to the text field, and that connection allows only a few things:</p>
+    <ul class="plain">
+      <li><strong>Read a little text around the cursor.</strong> Usually the current sentence or so, not the whole document.</li>
+      <li><strong>Insert text</strong> at the cursor.</li>
+      <li><strong>Delete backwards</strong> from the cursor.</li>
+      <li><strong>Move the cursor</strong> left or right.</li>
+    </ul>
+    <p>Everything Slate does is built from those four. Autocorrect, for example, deletes the misspelled word one character at a time and inserts the fixed one. Sliding on the spacebar asks iOS to move the cursor a step for each bit of finger travel.</p>
+    <p>iOS also tells the keyboard what kind of field it is in, such as an email address or a web address, and Slate turns off corrections where they would get in the way. For password fields iOS does not load Slate at all. It swaps in Apple's keyboard.</p>
+    <p>Slate draws its own keys at a height it chooses. The strip underneath, with the globe and microphone, belongs to iOS.</p>
+
+    <h2 id="touch">Reading your fingers</h2>
+    <p>Slate does not use ordinary buttons for its keys. The whole keyboard is one surface that follows each finger from touch to lift and decides what the movement means:</p>
+    <div class="scroll">
+    <table>
+      <tr><th>What your finger does</th><th>What Slate does</th></tr>
+      <tr><td>Touches a key and lifts</td><td>Types that key.</td></tr>
+      <tr><td>Stays on a key</td><td>After a short delay, which you can set, opens the symbols and accents for that key.</td></tr>
+      <tr><td>Leaves a letter key and keeps moving</td><td>Starts a swipe and draws the blue trail.</td></tr>
+      <tr><td>Slides along the spacebar</td><td>Moves the cursor one step for every few points of travel.</td></tr>
+      <tr><td>Slides left from backspace</td><td>Deletes a whole word for each step.</td></tr>
+    </table>
+    </div>
+    <p>A second finger can land before the first lifts, so fast two-thumb typing does not drop letters.</p>
+
+    <h2 id="swipe">The swipe engine</h2>
+    <p>Swipe typing does not work out which keys you passed over. A sloppy swipe crosses many keys you did not mean, and often misses ones you did. Slate compares the <em>shape</em> of your swipe with the shape each word would make.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 420 172" role="img" aria-label="A keyboard with a straight dashed path through the letters N, I, C and E, and a curved finger path that roughly follows it">
+        <rect class="k" x="12" y="10" width="36" height="46" rx="6"/><text class="kl" x="30" y="39">q</text>
+        <rect class="k" x="52" y="10" width="36" height="46" rx="6"/><text class="kl" x="70" y="39">w</text>
+        <rect class="k" x="92" y="10" width="36" height="46" rx="6"/><text class="kl" x="110" y="39">e</text>
+        <rect class="k" x="132" y="10" width="36" height="46" rx="6"/><text class="kl" x="150" y="39">r</text>
+        <rect class="k" x="172" y="10" width="36" height="46" rx="6"/><text class="kl" x="190" y="39">t</text>
+        <rect class="k" x="212" y="10" width="36" height="46" rx="6"/><text class="kl" x="230" y="39">y</text>
+        <rect class="k" x="252" y="10" width="36" height="46" rx="6"/><text class="kl" x="270" y="39">u</text>
+        <rect class="k" x="292" y="10" width="36" height="46" rx="6"/><text class="kl" x="310" y="39">i</text>
+        <rect class="k" x="332" y="10" width="36" height="46" rx="6"/><text class="kl" x="350" y="39">o</text>
+        <rect class="k" x="372" y="10" width="36" height="46" rx="6"/><text class="kl" x="390" y="39">p</text>
+        <rect class="k" x="32" y="62" width="36" height="46" rx="6"/><text class="kl" x="50" y="91">a</text>
+        <rect class="k" x="72" y="62" width="36" height="46" rx="6"/><text class="kl" x="90" y="91">s</text>
+        <rect class="k" x="112" y="62" width="36" height="46" rx="6"/><text class="kl" x="130" y="91">d</text>
+        <rect class="k" x="152" y="62" width="36" height="46" rx="6"/><text class="kl" x="170" y="91">f</text>
+        <rect class="k" x="192" y="62" width="36" height="46" rx="6"/><text class="kl" x="210" y="91">g</text>
+        <rect class="k" x="232" y="62" width="36" height="46" rx="6"/><text class="kl" x="250" y="91">h</text>
+        <rect class="k" x="272" y="62" width="36" height="46" rx="6"/><text class="kl" x="290" y="91">j</text>
+        <rect class="k" x="312" y="62" width="36" height="46" rx="6"/><text class="kl" x="330" y="91">k</text>
+        <rect class="k" x="352" y="62" width="36" height="46" rx="6"/><text class="kl" x="370" y="91">l</text>
+        <rect class="k" x="72" y="114" width="36" height="46" rx="6"/><text class="kl" x="90" y="143">z</text>
+        <rect class="k" x="112" y="114" width="36" height="46" rx="6"/><text class="kl" x="130" y="143">x</text>
+        <rect class="k" x="152" y="114" width="36" height="46" rx="6"/><text class="kl" x="170" y="143">c</text>
+        <rect class="k" x="192" y="114" width="36" height="46" rx="6"/><text class="kl" x="210" y="143">v</text>
+        <rect class="k" x="232" y="114" width="36" height="46" rx="6"/><text class="kl" x="250" y="143">b</text>
+        <rect class="k" x="272" y="114" width="36" height="46" rx="6"/><text class="kl" x="290" y="143">n</text>
+        <rect class="k" x="312" y="114" width="36" height="46" rx="6"/><text class="kl" x="330" y="143">m</text>
+        <polyline class="ideal" points="290,137 310,33 170,137 110,33"/>
+        <path class="finger" d="M286,142 C298,98 316,54 303,50 C282,48 198,124 176,126 C158,126 126,70 114,40"/>
+        <circle class="dot" cx="290" cy="137" r="15"/><circle class="dot" cx="310" cy="33" r="15"/><circle class="dot" cx="170" cy="137" r="15"/><circle class="dot" cx="110" cy="33" r="15"/>
+      </svg>
+      <figcaption>Swiping "nice". The dashed line is the ideal path through the middle of each letter. The solid line is a real finger, which rounds the corners and misses the centres.</figcaption>
+    </figure>
+
+    <p>When you lift your finger, this happens:</p>
+    <ol class="plain">
+      <li><strong>Even out the path.</strong> Your swipe is redrawn as 32 points spaced equally along its length. That removes the effect of speed, so a fast swipe and a slow one look the same.</li>
+      <li><strong>Narrow the field.</strong> Slate takes the three keys nearest to where you started and the three nearest to where you ended. Only words that begin and end on those keys are considered. This rules out nearly all of the 33,000 words before any real work is done.</li>
+      <li><strong>Drop the wrong lengths.</strong> A word whose path is much longer or shorter than your swipe is thrown out.</li>
+      <li><strong>Compare shapes.</strong> For each word left, Slate draws the ideal path through its letters, evens it out to 32 points too, and measures the average gap between the two paths, point by point.</li>
+      <li><strong>Score.</strong> The gap is squared, so small wobbles cost little and big misses cost a lot. Common words get a gentle boost. Then your own habits are added, as described below.</li>
+      <li><strong>Pick.</strong> The best word is typed. The next two go in the suggestion bar, so one tap swaps the word if Slate guessed wrong.</li>
+    </ol>
+    <p>The word list holds about 33,000 English words in order of how often they are used, built from a public list of word counts in film and TV subtitles. Doubled letters are ignored when comparing shapes, since "hello" and "helo" trace the same path.</p>
+    <p>All of this runs on the phone, in the moment between lifting your finger and the word appearing.</p>
+
+    <h2 id="learning">The learning engine</h2>
+    <p>Slate has no AI model. Its learning is a set of small tallies kept in one file, and each tally nudges the scores above.</p>
+    <div class="grid">
+      <div class="card"><h3>Words you use</h3><p>Each word you enter and keep is counted. Words you use often score higher in swipes and appear sooner as suggestions.</p></div>
+      <div class="card"><h3>Words you reject</h3><p>If you delete a swiped word straight away, or swap it for another, that word is marked down for next time.</p></div>
+      <div class="card"><h3>What follows what</h3><p>Slate counts which word you write after which. This is the strongest nudge, and it also fills the suggestion bar between words.</p></div>
+      <div class="card"><h3>New words</h3><p>A word Slate does not know is learned once you have typed it three times. After that it can be suggested and swiped.</p></div>
+    </div>
+
+    <h3 class="sub">The shape of your swipes</h3>
+    <p>Nobody swipes through the exact middle of every key. After each swipe that you keep, Slate looks at how your path differed from the ideal one and remembers two things:</p>
+    <ul class="plain">
+      <li><strong>Where you pass each letter.</strong> You might always run a little low on the top row, or left of centre on P. Slate keeps an average offset for each of the 26 letters and shifts its idea of where that key is for you.</li>
+      <li><strong>How much you cut corners.</strong> Most people turn toward the next letter before reaching the current one. Slate measures how strongly you do it and bends its ideal paths the same way.</li>
+    </ul>
+    <p>Three safeguards keep this from going wrong:</p>
+    <ul class="plain">
+      <li><strong>It waits.</strong> A swipe is only learned from once the word has survived. If you delete or replace the word, that swipe is thrown away.</li>
+      <li><strong>It starts cautious.</strong> Adjustments are held back until there is enough evidence, and grow as more swipes agree.</li>
+      <li><strong>It has limits.</strong> A key is never moved by more than part of a key width, and a miss bigger than a whole key is treated as a slip, not a habit.</li>
+    </ul>
+    <p>Recent swipes count a little more than old ones, so Slate follows along if you change how you hold your phone.</p>
+
+    <h2 id="suggest">Suggestions and autocorrect</h2>
+    <p>The three slots in the suggestion bar are filled differently depending on where you are:</p>
+    <ul class="plain">
+      <li><strong>In the middle of a word:</strong> ways to finish it. Your own frequent words come first, then the most common words from the list.</li>
+      <li><strong>Between words:</strong> the words you most often write next.</li>
+      <li><strong>Just after a swipe:</strong> the word Slate chose, with the runners-up on either side.</li>
+    </ul>
+    <p>Autocorrect uses the spell checker built into iOS, with Slate's own rules on top:</p>
+    <ul class="plain">
+      <li><strong>Near misses only.</strong> A fix is accepted only if it is one change away for short words, or two for longer ones. Two neighbouring letters swapped, like "teh", count as one change.</li>
+      <li><strong>The most common word wins.</strong> When several fixes are close, Slate picks the most used one, not the first the spell checker offers.</li>
+      <li><strong>Some words are left alone.</strong> Words you have taught it, names from your contacts, and words with capitals in the middle are not corrected.</li>
+      <li><strong>You can see it coming.</strong> The bar shows what the word will be changed to, with your original beside it to keep.</li>
+      <li><strong>You can undo it.</strong> Backspace straight after a correction puts your word back and teaches Slate not to change it again.</li>
+    </ul>
+    <p>iOS also gives every keyboard your text replacements from Settings and the names in your contacts as a plain word list. Slate uses them so your shortcuts expand and names are not "corrected". It gets the names only, with no numbers or addresses.</p>
+
+    <h2 id="storage">Where everything is kept</h2>
+    <div class="scroll">
+    <table>
+      <tr><th>What</th><th>Where</th><th>Who can read it</th></tr>
+      <tr><td>Your settings</td><td>The folder shared by the app and keyboard</td><td>The Slate app and keyboard</td></tr>
+      <tr><td>Learned words, word pairs and swipe habits</td><td>One file in the keyboard's sandbox</td><td>The keyboard only</td></tr>
+      <tr><td>Clipboard history</td><td>One encrypted file in the keyboard's sandbox, locked while your phone is locked</td><td>The keyboard only</td></tr>
+      <tr><td>The word list</td><td>Inside the app itself</td><td>The keyboard, read-only</td></tr>
+    </table>
+    </div>
+    <div class="note">
+      <p><strong>None of it leaves the phone.</strong> Slate has no code that opens a network connection, so there is nowhere for this data to go. Deleting the app deletes all of it.</p>
+      <p>The <a href="privacy.html">privacy policy</a> covers this in full.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    Slate is made by AxialForge. &nbsp;·&nbsp; <a href="privacy.html">Privacy policy</a> &nbsp;·&nbsp; <a href="support.html">Support</a>
+  </div>
+</footer>
+
+</body>
+</html>
