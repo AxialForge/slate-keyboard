@@ -306,6 +306,68 @@ svg .ideal { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray
 svg .finger { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; opacity: 0.75; }
 svg .dot { fill: none; stroke: var(--text); stroke-width: 1.5; }
 
+/* Releases */
+
+.release {
+  padding: 30px 0 10px;
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  scroll-margin-top: 16px;
+}
+
+.release-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.doc .release h2 { margin: 0; }
+
+.release .meta { margin-top: 8px; }
+
+.pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pill.pending {
+  background: #fff4d6;
+  color: #8a5a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pill.pending { background: #3a2e10; color: #f2c661; }
+}
+
+.release .shots {
+  max-width: none;
+  margin: 8px -22px 4px;
+}
+
+.release .shots figure { width: 190px; }
+
+.release .shots img { border-radius: 24px; }
+
+code {
+  font: 15px ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 5px;
+}
+
+.update {
+  display: block;
+  margin-top: 14px;
+  font-size: 15px;
+}
+
 /* Footer */
 
 footer.site {
