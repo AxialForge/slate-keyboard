@@ -25,10 +25,11 @@
 
 <main class="wrap narrow doc">
   <h1>Privacy policy</h1>
-  <p class="meta">Applies to the Slate keyboard app for iPhone, made by AxialForge. Effective 7 December 2026.</p>
+  <p class="meta">Applies to the Slate keyboard app for iPhone, made by AxialForge. Effective 28 December 2026, ahead of version 1.2. The earlier version was effective 7 December 2026.</p>
 
   <div class="note">
     <p><strong>The short version:</strong> Slate collects nothing. It contains no network code, so nothing you type, copy or set up in Slate leaves your iPhone through the app. There is no account, no analytics, no advertising and no server.</p>
+    <p><strong>New in version 1.2:</strong> you can choose to export your dictionary to a file you pick, turn on optional typing counts, and let the keyboard share its learned word list with the Slate app on your iPhone. All three are off until you use them, and none of them sends anything to AxialForge.</p>
   </div>
 
   <h2>What Slate collects</h2>
@@ -48,14 +49,24 @@
         <td>Delete the app.</td>
       </tr>
       <tr>
-        <td>Typing habits: how often you use each word, which word tends to follow which, swiped words you rejected, new words you have typed several times, and where your finger tends to pass each key when swiping</td>
-        <td>To pick better swipe matches and suggestions for you.</td>
+        <td>Typing habits: how often you use each word, which words tend to follow one or two words before them, swiped words you rejected, new words you have typed several times, and where your finger tends to pass each key when swiping</td>
+        <td>To pick better swipe matches, predictions and corrections for you.</td>
         <td>In the Slate app, tap "Forget everything learned". Turn off "Learn from my typing" to stop it being recorded.</td>
       </tr>
       <tr>
-        <td>Words you told autocorrect to leave alone</td>
-        <td>So Slate does not correct them again.</td>
-        <td>Delete the app.</td>
+        <td>Words you told autocorrect to leave alone, and predictions you chose to hide</td>
+        <td>So Slate does not correct or suggest them again.</td>
+        <td>Hidden predictions can be restored under Typing tools, and "Forget everything learned" clears them. Delete the app to remove the rest.</td>
+      </tr>
+      <tr>
+        <td>Your personal dictionary: shortcuts you add and what they expand to <em>(version 1.2)</em></td>
+        <td>So the keyboard can expand them as you type.</td>
+        <td>Edit or delete them under Typing, Personal dictionary.</td>
+      </tr>
+      <tr>
+        <td>Typing counts: totals of letter taps, swipes, suggestions chosen and corrections <em>(version 1.2, off unless you turn on "Count typing activity")</em></td>
+        <td>To show you your own typing statistics. Only numbers are kept: no text and no times.</td>
+        <td>"Reset counts" under Typing tools, Typing statistics. Turning counting off stops new counts.</td>
       </tr>
       <tr>
         <td>Clipboard history: up to 20 recent pieces of copied text, plus any you pin</td>
@@ -63,29 +74,47 @@
         <td>Remove items in the clipboard panel, or turn off "Clipboard history" in the Slate app, which erases all of it.</td>
       </tr>
       <tr>
-        <td>Recently used emoji</td>
-        <td>To show them first in the emoji panel.</td>
+        <td>Recently used emoji, and the skin tones you picked</td>
+        <td>To show them first and in your tone in the emoji panel.</td>
         <td>Delete the app.</td>
       </tr>
     </tbody>
   </table>
   </div>
-  <p>Slate does not record typing habits in email, web address or number fields. iOS uses Apple's own keyboard for password fields, so Slate never sees passwords you type there.</p>
+  <p>Slate does not record typing habits or counts in email, web address or number fields. iOS uses Apple's own keyboard for password fields, so Slate never sees passwords you type there. Swipe-up undo remembers only your most recent change, in memory, and never writes it to storage.</p>
   <p>Clipboard history keeps whatever text is on the clipboard while the keyboard is open. If you copy something sensitive, such as a password, it stays in the history until you remove it or it is pushed out by newer items. The history file is protected by iOS while your iPhone is locked.</p>
   <p>Deleting the Slate app removes everything in the table above.</p>
+
+  <h2>Sharing between the keyboard and the Slate app</h2>
+  <p>On iPhone, a keyboard and its app are kept apart by iOS. In version 1.2 two optional features pass information from the Slate keyboard to the Slate app. Both stay on your iPhone, both need Allow Full Access, and both are off until you turn them on:</p>
+  <ul class="plain">
+    <li><strong>Show learned words</strong> (Typing, Personal dictionary). The keyboard keeps a copy of its learned word list where the Slate app can read it, so you can view, rename or remove words. The copy is protected while your iPhone is locked and left out of backups. Turning the switch off deletes it.</li>
+    <li><strong>Typing statistics</strong> (Typing tools). The keyboard shares its counts with the Slate app so the app can show them. Without Full Access you can still see the counts in the keyboard itself.</li>
+  </ul>
+
+  <h2>Dictionary export and import</h2>
+  <p>In version 1.2 you can export your personal dictionary under Typing, Personal dictionary. Slate only does this when you tap Export, and iOS asks you where to save the file. The file is plain, readable JSON. It contains your shortcuts, and your learned word list only if you turn on "Include learned words in export". It never contains typing counts, typing history or anything you typed.</p>
+  <p>Once saved, the file is yours: it goes wherever you put it, such as iCloud Drive or another app, under that service's own terms. Keep it private. Importing reads only a file you choose and adds its entries to your dictionary.</p>
 
   <h2>Information iOS gives the keyboard</h2>
   <p>iOS gives every keyboard a list of your text replacement shortcuts and names from your contacts, so that keyboards can recognise them. Slate uses that list in memory, while the keyboard is open, to expand your shortcuts and to avoid "correcting" names. It does not save the list and does not send it anywhere.</p>
 
   <h2>Full Access</h2>
-  <p>iOS has a switch called Allow Full Access for third-party keyboards, and warns that turning it on could let a keyboard's developer collect what you type. Slate asks for it for two features that iOS does not allow without it: vibration on key presses and clipboard history.</p>
+  <p>iOS has a switch called Allow Full Access for third-party keyboards, and warns that turning it on could let a keyboard's developer collect what you type. Slate asks for it only for features that iOS does not allow without it:</p>
+  <ul class="plain">
+    <li>vibration on key presses;</li>
+    <li>clipboard history;</li>
+    <li>copy, cut and paste in the text editing panel <em>(version 1.2)</em>;</li>
+    <li>sharing the learned word list and typing counts with the Slate app, if you turn those on <em>(version 1.2)</em>.</li>
+  </ul>
   <p>Slate works without Full Access. Whether it is on or off, Slate has no network code and sends nothing off your device.</p>
 
   <h2>Third parties</h2>
   <p>Slate includes no third-party code, advertising or analytics, and shares no information with anyone.</p>
-  <p>Two things are outside Slate's control:</p>
+  <p>Some things are outside Slate's control:</p>
   <ul class="plain">
-    <li><strong>Apple backups.</strong> If you back up your iPhone to iCloud or a computer, Apple may include Slate's on-device storage in that backup, under Apple's own privacy policy.</li>
+    <li><strong>Apple backups.</strong> If you back up your iPhone to iCloud or a computer, Apple may include Slate's on-device storage in that backup, under Apple's own privacy policy. The shared learned word list is left out of backups.</li>
+    <li><strong>Files you export.</strong> A dictionary export goes wherever you choose to save it.</li>
     <li><strong>This website.</strong> It is hosted by GitHub Pages. GitHub may log visits, such as IP addresses, under GitHub's own privacy statement. The site itself sets no cookies and uses no trackers.</li>
   </ul>
 
@@ -93,7 +122,7 @@
   <p>Slate collects no information from anyone, including children.</p>
 
   <h2>Changes to this policy</h2>
-  <p>If this policy changes, the new version will be posted on this page with a new effective date. If a future version of Slate ever handled data differently, this page would say so before that version was released.</p>
+  <p>If this policy changes, the new version will be posted on this page with a new effective date. If a future version of Slate ever handled data differently, this page would say so before that version was released, as it does here for version 1.2.</p>
 
   <h2>Contact</h2>
   <p>Questions about this policy can be raised on the <a href="https://github.com/AxialForge/slate-keyboard/issues">Slate issues page on GitHub</a>. Please do not include personal information there, because the page is public.</p>
